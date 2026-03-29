@@ -1,0 +1,166 @@
+
+<style>
+.qa-wrap { font-family: -apple-system, "PingFang SC", sans-serif; padding: 4px 0; }
+.qa-header {
+  background: linear-gradient(135deg, #6B4EFF 0%, #3B82F6 50%, #06B6D4 100%);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.qa-header::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+}
+.qa-header::after {
+  content: '';
+  position: absolute;
+  bottom: -20px; left: 40px;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+.qa-header .eyebrow { font-size: 11px; letter-spacing: 0.14em; color: rgba(255,255,255,0.7); margin-bottom: 6px; }
+.qa-header h2 { font-size: 20px; font-weight: 600; color: #fff; margin: 0 0 4px; }
+.qa-header p { font-size: 12px; color: rgba(255,255,255,0.75); margin: 0; }
+
+.card {
+  border-radius: 14px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.card-head {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px;
+  cursor: pointer;
+  user-select: none;
+}
+.card-tag {
+  font-size: 11px; font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+}
+.card-q { font-size: 14px; font-weight: 500; flex: 1; line-height: 1.5; }
+.card-arr { font-size: 11px; opacity: 0.6; transition: transform .25s; flex-shrink: 0; }
+.card-arr.open { transform: rotate(180deg); }
+.card-body {
+  display: none;
+  padding: 14px 18px 18px;
+  font-size: 13px;
+  line-height: 1.85;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+.card-body.open { display: block; }
+
+.c1 .card-head { background: linear-gradient(135deg, #6B4EFF, #8B5CF6); }
+.c1 .card-q, .c1 .card-arr { color: #fff; }
+.c1 .card-tag { background: rgba(255,255,255,0.2); color: #fff; }
+.c1 .card-body { background: #F5F3FF; color: #4C1D95; }
+
+.c2 .card-head { background: linear-gradient(135deg, #0EA5E9, #06B6D4); }
+.c2 .card-q, .c2 .card-arr { color: #fff; }
+.c2 .card-tag { background: rgba(255,255,255,0.2); color: #fff; }
+.c2 .card-body { background: #F0F9FF; color: #0C4A6E; }
+
+.c3 .card-head { background: linear-gradient(135deg, #F59E0B, #F97316); }
+.c3 .card-q, .c3 .card-arr { color: #fff; }
+.c3 .card-tag { background: rgba(255,255,255,0.2); color: #fff; }
+.c3 .card-body { background: #FFFBEB; color: #78350F; }
+
+.c4 .card-head { background: linear-gradient(135deg, #10B981, #059669); }
+.c4 .card-q, .c4 .card-arr { color: #fff; }
+.c4 .card-tag { background: rgba(255,255,255,0.2); color: #fff; }
+.c4 .card-body { background: #ECFDF5; color: #064E3B; }
+
+.c5 .card-head { background: linear-gradient(135deg, #EC4899, #DB2777); }
+.c5 .card-q, .c5 .card-arr { color: #fff; }
+.c5 .card-tag { background: rgba(255,255,255,0.2); color: #fff; }
+.c5 .card-body { background: #FDF2F8; color: #831843; }
+
+.c6 .card-head { background: linear-gradient(135deg, #3B82F6, #2563EB); }
+.c6 .card-q, .c6 .card-arr { color: #fff; }
+.c6 .card-tag { background: rgba(255,255,255,0.2); color: #fff; }
+.c6 .card-body { background: #EFF6FF; color: #1E3A8A; }
+
+.c7 .card-head { background: linear-gradient(135deg, #EF4444, #DC2626); }
+.c7 .card-q, .c7 .card-arr { color: #fff; }
+.c7 .card-tag { background: rgba(255,255,255,0.2); color: #fff; }
+.c7 .card-body { background: #FEF2F2; color: #7F1D1D; }
+
+.pills {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 16px 18px;
+  background: linear-gradient(135deg, #1E1B4B, #312E81);
+  border-radius: 14px;
+}
+.pill {
+  font-size: 12px; font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 20px;
+  color: #fff;
+}
+.pill-r { background: rgba(239,68,68,0.8); }
+.pill-y { background: rgba(245,158,11,0.8); }
+.pill-b { background: rgba(59,130,246,0.8); }
+.pill-label { font-size: 12px; color: rgba(255,255,255,0.6); align-self: center; margin-right: 4px; }
+</style>
+
+<div class="qa-wrap">
+  <div class="qa-header">
+    <div class="eyebrow">AI TRAINER · 面试备考</div>
+    <h2>面试高频问答速查</h2>
+    <p>共 7 题 · 点击卡片展开口语化答案</p>
+  </div>
+
+  <div id="cards"></div>
+
+  <div class="pills">
+    <span class="pill-label">核心记忆</span>
+    <span class="pill pill-r">⚠️ 安全类 = 一票否决</span>
+    <span class="pill pill-y">📦 评测集 = 模型陌生 + 100-300条</span>
+    <span class="pill pill-b">🔑 报告 = 结论为王</span>
+  </div>
+</div>
+
+<script>
+const data = [
+  { cls:'c1', tag:'综合框架', q:'请介绍一下模型评测的整体框架是什么？', a:'模型评测主要分三大维度：一是生成内容评测，包括文本、图片、视频、语音等多模态内容；二是功能性评测，比如RAG检索、Agent能力、升级思考能力等；三是模型性能评测，关注推理速度、解析能力、资源消耗。专项评测分专业技能、语言知识、安全性、AI智能体四大类别。' },
+  { cls:'c2', tag:'评测集', q:'评测集构建的核心要求是什么？', a:'三个核心要求：模型陌生（不能用训练数据）、多维度丰富、难度分层（简单/中等/困难）。数量上100-300条即可具备统计意义。数据来源四渠道：用户真实Query、开源评测集、Prompt工程构造、算法团队提供。要定期更换，模型在不断迭代。' },
+  { cls:'c3', tag:'方法论', q:'三种评测方法各有什么优缺点？实际怎么选？', a:'GSB/SBS对比法直观高效，但结果难量化；评分法（1-5分）覆盖广可解释，但评标设计复杂；二值判断法简单高效，但粒度粗。实际用混合策略，GSB+评分法，配合双盲评测提升置信度。注意：SBS统计各档占比，赢率公式只属于GSB！' },
+  { cls:'c4', tag:'流程', q:'需求承接阶段你会关注哪些核心要素？', a:'用5W2H框架拆解：搞清楚业务方背景和目标，明确数据类型、量级、准确率要求，确定评测规则贴合项目目标，最后预估预算和排期。这样下来需求就比较清晰，能减少后续返工。' },
+  { cls:'c5', tag:'规则辨析', q:'意图理解和全面性有什么区别？', a:'两个很容易混淆。意图理解是匹配类，判断模型有没有理解用户真实意图，也就是input和output的方向有没有跑偏；全面性是价值类，判断在方向对的基础上，回答是否完整、有没有漏掉重要信息。简单说：意图理解看方向，全面性看内容。' },
+  { cls:'c6', tag:'报告', q:'一份好的评测报告最重要的是什么？', a:'核心结论！五大要素是评测信息、评分标准、评测结果、核心结论、具体案例，但业务方最关心的永远是结论——模型哪里好、哪里差、建议怎么改。简化版就是结论前置加典型case。报告关键永远是：结果 + 核心结论！' },
+  { cls:'c7', tag:'Agent进阶', q:'Agent评测和普通文本评测有什么不同？', a:'Agent评测要评整个链路：任务规划层（分解是否合理）、工具调用层（API时机和参数是否正确）、自我反思层（遇错能否纠正）、最终答案层（结果是否准确）。核心难点是路径多样性——同一任务可以用不同路径完成，不能只看结果，要看整体链路的合理性。' }
+];
+
+const wrap = document.getElementById('cards');
+data.forEach((d, i) => {
+  const el = document.createElement('div');
+  el.className = 'card ' + d.cls;
+  el.innerHTML =
+    '<div class="card-head" onclick="toggle(' + i + ')">' +
+      '<span class="card-tag">' + d.tag + '</span>' +
+      '<span class="card-q">' + d.q + '</span>' +
+      '<span class="card-arr" id="a' + i + '">▼</span>' +
+    '</div>' +
+    '<div class="card-body" id="b' + i + '">💡 ' + d.a + '</div>';
+  wrap.appendChild(el);
+});
+
+function toggle(i) {
+  const b = document.getElementById('b' + i);
+  const a = document.getElementById('a' + i);
+  const open = b.classList.contains('open');
+  b.classList.toggle('open', !open);
+  a.classList.toggle('open', !open);
+}
+</script>

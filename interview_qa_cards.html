@@ -1,0 +1,82 @@
+
+<div style="padding:4px 0;">
+  <div style="font-size:13px; color:var(--color-text-secondary); margin-bottom:16px; padding-bottom:12px; border-bottom:0.5px solid var(--color-border-tertiary);">点击问题卡片查看参考答案 ↓</div>
+
+  <div id="qa-list"></div>
+</div>
+
+<script>
+const qas = [
+  {
+    q: "请介绍一下模型评测的整体框架是什么？",
+    a: "模型评测主要分三大维度：一是生成内容评测，包括文本、图片、视频、语音等多模态内容；二是功能性评测，比如RAG检索、Agent能力、升级思考能力等；三是模型性能评测，关注推理速度、解析能力、资源消耗这些指标。在具体执行上还有专项评测，涵盖专业技能、语言知识、安全性和AI智能体四大类别。",
+    tag: "综合"
+  },
+  {
+    q: "评测集的构建有哪些核心要求？数据来源从哪里获取？",
+    a: "评测集有三个核心要求：第一是模型陌生，也就是不能用训练数据做评测；第二是多维度丰富，覆盖各种任务类型；第三是不同难度梯度，要有简单中等困难的分层。数据来源主要四个渠道：打捞用户真实的Query、使用开源评测集、Prompt工程构造、算法团队提供。另外评测集要定期收集更换，因为模型在不断迭代。",
+    tag: "评测集"
+  },
+  {
+    q: "评分法、对比法和二值判断法各有什么优缺点？实际项目中怎么选？",
+    a: "对比法（1v6s/SBS）优点是直观感受强、简便高效，缺点是结果难以量化、主观性较强；评分法（1-5分满意度）优点是覆盖广、可解释性强、灵活度高，可以针对不同任务定制规则，缺点是评标设计复杂，对标注员要求高；二值判断法优点是简单高效、自动化成本低，缺点是局限性大，无法细粒度区分质量差异。实际项目中我们通常用混合策略，比如6S+评分法配合二值判断，复杂任务多维度评测，同时用双盲评测提升数据置信度。",
+    tag: "方法论"
+  },
+  {
+    q: "需求承接阶段你会关注哪些核心要素？",
+    a: "我会用5W2H框架来拆解需求。首先询问业务方的背景和具体需求，搞清楚评测的目标是什么；然后明确数据类型和数据量级、准确率要求；第三步确定评测规则要贴合项目目标；最后预估预算和排期，排期要以业务需求为准，提前做好预估。这样下来基本上需求就比较清晰了，减少后续返工。",
+    tag: "流程"
+  },
+  {
+    q: "评测规则需求文档包含哪几个模块？每个模块的核心是什么？",
+    a: "规则文档主要五个模块：评测背景（为什么做这次评测）、评测概述（整体说明）、评测对象说明（是哪个模型/产品/版本）、评测方案（核心，定义对系统或模型性能和质量进行评价的整套计划和方法，要保证评测的置信度）、评测规则（具体标注判断标准）。评测方案是最重要的，它决定了整个评测的科学性和可信度。",
+    tag: "文档"
+  },
+  {
+    q: "通用评测规则里的'意图理解'和'全面性'有什么区别？",
+    a: "这两个很容易混淆。意图理解是匹配类，判断的是模型有没有理解用户的真实意图，也就是input和output的方向有没有跑偏；全面性是价值类，判断的是在理解意图的基础上，回答是否完整、有没有漏掉重要信息、整体内容价值高不高。简单说：意图理解看方向对不对，全面性看内容够不够完整。",
+    tag: "规则"
+  },
+  {
+    q: "一份好的评测报告应该包含哪些核心要素？",
+    a: "评测报告有五大要素：评测信息（时间、版本、范围）、评分标准（用什么方法、多少维度）、评测结果（数据呈现）、核心结论（最重要！直接告诉业务方模型表现怎么样、哪里好哪里差）、具体案例（支撑结论的典型例子）。如果要写简化版，就是结论前置加上收集典型case。报告的关键是结果以及核心结论，业务方最关心的就是这两点。",
+    tag: "报告"
+  },
+  {
+    q: "Agent评测和普通文本评测有什么不同？难点在哪里？",
+    a: "Agent评测最大的不同是要评的不只是最终输出，还要评任务规划、工具使用、自我反思这整个链路。难点主要有几个：第一是路径多样性，同一个任务Agent可以用不同路径完成，不能只看结果；第二是工具调用的正确性和效率，比如调用API的时机、参数是否正确；第三是思维链（CoT）的逻辑合理性；评测规则里Agent要关注思考过程、工具调用和最终答案三层，比普通文本评测复杂很多。",
+    tag: "进阶"
+  }
+];
+
+const list = document.getElementById('qa-list');
+qas.forEach((item, i) => {
+  const tagColors = {
+    "综合": "info", "评测集": "success", "方法论": "warning",
+    "流程": "info", "文档": "success", "规则": "warning",
+    "报告": "info", "进阶": "danger"
+  };
+  const color = tagColors[item.tag] || "info";
+  const card = document.createElement('div');
+  card.style.cssText = `margin-bottom:10px; border:0.5px solid var(--color-border-tertiary); border-radius:var(--border-radius-lg); overflow:hidden; cursor:pointer;`;
+  card.innerHTML = `
+    <div style="padding:12px 16px; display:flex; align-items:center; gap:10px; background:var(--color-background-secondary);" onclick="toggle(${i})">
+      <span style="background:var(--color-background-${color}); color:var(--color-text-${color}); font-size:11px; padding:2px 8px; border-radius:4px; flex-shrink:0;">${item.tag}</span>
+      <span style="font-size:14px; font-weight:500; flex:1;">${item.q}</span>
+      <span id="arrow-${i}" style="font-size:12px; color:var(--color-text-secondary); transition:transform .2s; display:inline-block;">▼</span>
+    </div>
+    <div id="ans-${i}" style="display:none; padding:14px 16px; font-size:13px; line-height:1.8; color:var(--color-text-secondary); border-top:0.5px solid var(--color-border-tertiary);">
+      💡 ${item.a}
+    </div>
+  `;
+  list.appendChild(card);
+});
+
+function toggle(i) {
+  const ans = document.getElementById('ans-' + i);
+  const arrow = document.getElementById('arrow-' + i);
+  const open = ans.style.display !== 'none';
+  ans.style.display = open ? 'none' : 'block';
+  arrow.style.transform = open ? '' : 'rotate(180deg)';
+}
+</script>
